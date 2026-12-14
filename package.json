@@ -1,0 +1,24 @@
+{
+  "name": "playwright-levelingup-ts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright TypeScript automation suite with fluent Page Object Model and Playwright Test fixtures",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.0.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.76.0"
+  }
+}

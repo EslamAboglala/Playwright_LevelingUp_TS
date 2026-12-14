@@ -1,0 +1,43 @@
+name: Playwright TypeScript Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playwright-ts-tests-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Run Playwright TypeScript suite
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies and Playwright browsers
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium firefox
+
+      - name: Lint and type-check TypeScript
+        run: |
+          npm run lint
+          npm run typecheck
+
+      - name: Run Playwright tests
+        run: xvfb-run --auto-servernum npm test
